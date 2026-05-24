@@ -1,7 +1,7 @@
 import allure
 
 from data import INCORRECT_LOGIN_MESSAGE, INVALID_LOGIN_PAYLOAD, get_login_payload
-from helpers import send_login_user_request
+from api_methods import send_login_user_request
 
 
 @allure.suite("Логин пользователя")

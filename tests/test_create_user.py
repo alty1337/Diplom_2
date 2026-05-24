@@ -2,13 +2,15 @@ import allure
 import pytest
 
 from data import REQUIRED_FIELDS_MESSAGE, REQUIRED_USER_FIELDS, USER_EXISTS_MESSAGE, get_user_payload
-from helpers import delete_user, send_create_user_request
+from api_methods import delete_user, send_create_user_request
+from helpers import get_user_data
 
 
 @allure.suite("Создание пользователя")
 class TestCreateUser:
     @allure.title("Можно создать уникального пользователя")
-    def test_create_unique_user_success(self, user_data):
+    def test_create_unique_user_success(self):
+        user_data = get_user_data()
         response = send_create_user_request(user_data)
         body = response.json()
 
@@ -32,7 +34,8 @@ class TestCreateUser:
 
     @allure.title("Нельзя создать пользователя без обязательного поля")
     @pytest.mark.parametrize("field", REQUIRED_USER_FIELDS)
-    def test_create_user_without_required_field_returns_error(self, user_data, field):
+    def test_create_user_without_required_field_returns_error(self, field):
+        user_data = get_user_data()
         user_data.pop(field)
 
         response = send_create_user_request(user_data)

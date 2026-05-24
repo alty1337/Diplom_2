@@ -1,15 +1,12 @@
 import pytest
 
-from helpers import delete_user, get_ingredient_ids, get_user_data, send_create_user_request
+from api_methods import delete_user, get_ingredient_ids, send_create_user_request
+from helpers import get_user_data
 
 
 @pytest.fixture
-def user_data():
-    return get_user_data()
-
-
-@pytest.fixture
-def registered_user(user_data):
+def registered_user():
+    user_data = get_user_data()
     response = send_create_user_request(user_data)
     token = response.json()["accessToken"]
 
